@@ -1,0 +1,22 @@
+name: tests                               # name shown in the actions tab
+
+on:                                       # when: trigger on every push or pull request
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest              # fresh Linux VM provided by GitHub
+    steps:                              # executed top to bottom
+      - uses: actions/checkout@v7       # copy repo into VM 
+      - uses: actions/setup-python@v7   # install python
+        with:
+          python-version: "3.12"
+      - name: Install package
+        run: pip install -e ".[dev]"
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Test
+        run: pytest
