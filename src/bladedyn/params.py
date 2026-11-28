@@ -6,7 +6,7 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class Material:
     """Linear elastic, isotropic material.
-    
+
     E: Young's modulus [N/mm^2],
     density: Density [t/mm^3].
     """
@@ -18,7 +18,7 @@ class Material:
 @dataclass(frozen=True)
 class Geometry:
     """Class for initializing the geometry parameters of the FE-model.
-    
+
     hub_radius [m], length [m], cord [m], thickness [m].
     --> area [m^2], Iy [m^4], Iz [m^4].
     """
